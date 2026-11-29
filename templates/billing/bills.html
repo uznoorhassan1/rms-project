@@ -1,0 +1,4 @@
+{% load static %}<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Manager</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body><main><p><a href="{% url 'home' %}">&larr; Home</a></p><h2>Bills</h2><p class="sub">Open a bill to see items and take payment.</p>
+<div class="wrap"><table><tr><th>Order</th><th>Table</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th></th></tr>
+{% for r in rows %}<tr><td>#{{ r.order.order_id }}</td><td>{{ r.order.table.tablenumber|default:"&mdash;" }}</td><td>{{ r.order.orderdate }}</td><td>Rs {{ r.order.totalamount }}</td><td>Rs {{ r.paid }}</td><td>Rs {{ r.due }}</td><td><a href="{% url 'bill' r.order.order_id %}">Open</a></td></tr>{% empty %}<tr><td colspan="7">No bills.</td></tr>{% endfor %}</table></div>
+</main>{% include "chat.html" %}</body></html>
