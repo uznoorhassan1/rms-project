@@ -22,7 +22,12 @@ class Command(BaseCommand):
             self.stdout.write("Restaurant tables not found yet (load the SQL file first): skipping.")
             return
         for p in people:
-            if p.email and not User.objects.filter(username=p.email).exists():
+            if not p.email:
+                continue
+            user = User.objects.filter(username=p.email).first()
+            if user is None:
                 User.objects.create_user(p.email, p.email, password, first_name=p.firstname, last_name=p.lastname)
-                made += 1
-        self.stdout.write(f"{made} accounts created.")
+            else:
+                user.set_password(password)
+                user.save()
+            made += 1
