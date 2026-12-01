@@ -140,6 +140,8 @@ def assistant(request):
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             answer = json.load(r)["candidates"][0]["content"]["parts"][0]["text"]
-    except Exception:
+    except Exception as exc:
+        print("Gemini error:", exc)
         answer = "Sorry, the assistant could not answer right now."
+    return JsonResponse({"answer": answer})
     return JsonResponse({"answer": answer})
