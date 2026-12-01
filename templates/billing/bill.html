@@ -1,7 +1,6 @@
-{% load static %}<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Manager</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body><main><p><a href="{% url 'bills' %}">&larr; Bills</a></p><h2>Bill for order #{{ order.order_id }}</h2>
+{% extends "base.html" %}{% block content %}<h2>Bill for order #{{ order.order_id }}</h2>
 <div class="split"><div class="card">{% for l in lines %}<div class="line"><span>{{ l.quantity }} &times; {{ l.menuitem.name }}</span><span>Rs {{ l.subtotalprice }}</span></div>{% endfor %}
 <div class="line"><span>Discount applied</span><span>Rs {{ order.discountamount }}</span></div><div class="line"><span>Tax</span><span>Rs {{ order.taxamount }}</span></div>
 <div class="line tot"><span>Total</span><span>Rs {{ order.totalamount }}</span></div><div class="line"><span>Paid so far</span><span>Rs {{ paid }}</span></div><div class="line tot"><span>Remaining</span><span>Rs {{ due }}</span></div>
 <h3>Payments</h3>{% for p in payments %}<div class="line"><span>{{ p.paymentdate }} &middot; {{ p.paymentmethod.methodname }}</span><span>Rs {{ p.amountpaid }} <span class="tag">{{ p.transactionstatus }}</span></span></div>{% empty %}<p>No payments yet.</p>{% endfor %}</div>
-{% if form %}<form method="post" class="card">{% csrf_token %}<h3 style="margin-top:0">Take payment</h3>{{ form.as_p }}<button>Take payment</button></form>{% endif %}</div>
-</main>{% include "chat.html" %}</body></html>
+{% if form %}<form method="post" class="card">{% csrf_token %}<h3 style="margin-top:0">Take payment</h3>{{ form.as_p }}<button>Take payment</button></form>{% endif %}</div>{% endblock %}
