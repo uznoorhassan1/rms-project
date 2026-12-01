@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h2>Reports</h2><p class="sub">Live queries on your data</p>
+<div class="row">{% for title, rows, prefix in reports %}<div class="card"><h3 style="margin-top:0">{{ title }}</h3>{% for r in rows %}{{ r.label }} &middot; <b>{{ prefix }}{{ r.value|floatformat:"-1" }}</b> {{ r.note }}<div class="bar" style="width:{{ r.pct }}%"></div>{% empty %}<p>No data yet.</p>{% endfor %}</div>{% endfor %}</div>{% endblock %}

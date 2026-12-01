@@ -1,0 +1,2 @@
+<aside><h1>Restaurant Manager</h1><nav>{% for l in links %}<a href="{{ l.url }}"{% if l.on %} class="on"{% endif %}>{{ l.label }}</a>{% endfor %}</nav>
+<div class="who">Signed in as<br><b>{{ name }}</b> ({{ role }})<form method="post" action="/logout/"><input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}"><button>Sign out</button></form></div></aside>

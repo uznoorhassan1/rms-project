@@ -1,3 +1,20 @@
-{% load static %}<button id="chatBtn">Ask assistant</button>
-<div id="chat" role="dialog" aria-label="Assistant"><header>Restaurant assistant</header><div id="msgs"><div class="m bot">Hi! Ask me how to use the system.</div></div><form id="chatForm"><input name="q" placeholder="Type your question" aria-label="Your question"><button>Send</button></form></div>
-<script src="{% static 'js/chat.js' %}"></script>
+<button id="chatBtn" type="button">Ask assistant</button>
+<div id="chat" role="dialog" aria-label="Assistant"><header>Restaurant assistant</header><div id="msgs"><div class="m bot">Hi! Ask me how to use the system.</div></div><form id="chatForm"><input name="q" placeholder="Type your question" aria-label="Your question" autocomplete="off"><button>Send</button></form></div>
+<script>
+(function () {
+  var chat = document.getElementById('chat'), msgs = document.getElementById('msgs');
+  function add(t, c) { var d = document.createElement('div'); d.className = 'm ' + c; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+  document.getElementById('chatBtn').addEventListener('click', function () { chat.classList.toggle('on'); });
+  document.getElementById('chatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = e.target.elements['q'], text = input.value.trim();
+    if (!text) return;
+    add(text, 'me'); input.value = '';
+    var wait = add('...', 'bot');
+    fetch('/assistant/', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' }, body: JSON.stringify({ q: text }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { wait.textContent = d.answer; })
+      .catch(function () { wait.textContent = 'Could not reach the assistant. Try again.'; });
+  });
+})();
+</script>

@@ -29,3 +29,4 @@ select,input{border:1px solid var(--line);border-radius:6px;padding:7px 9px;back
 @media(max-width:760px){body{flex-direction:column}aside{width:100%;height:auto;position:static}aside nav{flex-direction:row;flex-wrap:wrap}.split{grid-template-columns:1fr}main{padding:18px}}
 
 body.lg{align-items:center;justify-content:center;padding:20px}.login{max-width:360px;width:100%;flex:none}#out{color:#9fb2ae;font-size:13px}
+.who form{margin-top:8px}.who button{background:var(--acc2);color:var(--acc);padding:5px 10px;font-size:13px}
