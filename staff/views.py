@@ -138,7 +138,7 @@ def assistant(request):
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": key})
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.urlopen(req, timeout=25) as r:
             answer = json.load(r)["candidates"][0]["content"]["parts"][0]["text"]
     except Exception as exc:
         print("Gemini error:", exc)
