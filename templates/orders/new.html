@@ -1,7 +1,6 @@
-{% load static %}<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant Manager</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body><main><p><a href="{% url 'orders' %}">&larr; Orders</a></p><h2>New order</h2>
+{% extends "base.html" %}{% block content %}<h2>New order</h2>
 {% if error %}<p style="color:#b83232">{{ error }}</p>{% endif %}
 <form method="post">{% csrf_token %}<div class="row" style="margin-bottom:12px"><select name="table" aria-label="Table"><option value="">No table (takeaway)</option>{% for t in tables %}<option value="{{ t.table_id }}">Table {{ t.tablenumber }} ({{ t.capacity }} seats)</option>{% endfor %}</select>
 <select name="ordertype" aria-label="Order type">{% for t in types %}<option value="{{ t.ordertype_id }}">{{ t.typename }}</option>{% endfor %}</select></div>
 <div class="wrap"><table><tr><th>Item</th><th>Category</th><th>Price</th><th>Quantity</th></tr>{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.category.categoryname }}</td><td>Rs {{ i.unitprice }}</td><td><input type="number" name="qty_{{ i.menuitem_id }}" min="0" max="50" value="0" style="width:70px" aria-label="Quantity of {{ i.name }}"></td></tr>{% endfor %}</table></div>
-<p><button>Send to kitchen</button></p></form>
-</main>{% include "chat.html" %}</body></html>
+<p><button>Send to kitchen</button></p></form>{% endblock %}
